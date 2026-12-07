@@ -31,7 +31,7 @@ buttons:
 skills:
 - name: Kubernetes
   logo: /images/sections/skills/kubernetes.png
-  summary: "Certifié CKA. Je suis en capacité de déployer et maintenir une application sur Kubernetes. Je possède de solides connaissances sur l'administration d'un cluster."
+  summary: "CKA obtenue en 2022. Je suis en capacité de déployer et maintenir une application sur Kubernetes. Je possède de solides connaissances sur l'administration d'un cluster."
   categories: ["container"]
   url: "https://kubernetes.io/"
 
@@ -73,7 +73,7 @@ skills:
 
 - name: Terraform
   logo: /images/sections/skills/terraform.svg
-  summary: "Certifié Terraform. Création de modules Terraform from scratch et déploiement des ressources GCP."
+  summary: "Création de modules Terraform from scratch et déploiement des ressources GCP."
   categories: ["basic", "language"]
   url: "https://developer.hashicorp.com/terraform"
 

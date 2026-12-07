@@ -1,0 +1,211 @@
+{{/* Page autonome (hors thème), pensée pour l'écran et l'export PDF A4. Données : data/<lang>/dossier.yaml */}}
+{{- $data := index site.Data site.Language.Lang -}}
+{{- $d := $data.dossier -}}
+{{- $author := $data.author -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} — {{ $author.name }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <style>
+    :root { --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --dark: #0f172a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #f1f5f9; line-height: 1.45; font-size: 14px;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+    .sheet { max-width: 210mm; margin: 24px auto; background: #fff; box-shadow: 0 10px 30px rgb(15 23 42 / 12%); }
+    header { display: flex; gap: 24px; align-items: center; padding: 28px 32px; background: var(--dark); color: #fff; border-bottom: 4px solid var(--accent); }
+    header img { width: 104px; height: 128px; object-fit: cover; object-position: top; border-radius: 12px; border: 3px solid #fff; }
+    header .kicker { color: #93c5fd; font-size: 12px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: 28px; margin: 2px 0; }
+    header .role { font-size: 15px; font-weight: bold; }
+    header ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin-top: 10px; font-size: 12.5px; color: #cbd5e1; }
+    main { padding: 24px 32px 32px; }
+    h2 { font-size: 18px; color: var(--dark); border-bottom: 2px solid var(--accent); padding-bottom: 5px; margin: 26px 0 14px; break-after: avoid; }
+    main > section:first-child h2 { margin-top: 0; }
+    .highlights { margin: 10px 0 0 18px; }
+    .legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; break-inside: avoid; }
+    .legend div { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 11px; color: var(--muted); }
+    .legend strong { display: block; color: var(--ink); font-size: 12px; }
+    .themes { columns: 2; column-gap: 20px; }
+    .theme { break-inside: avoid; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+    .theme h3 { font-size: 13.5px; color: var(--accent); margin-bottom: 8px; }
+    .skill { display: grid; grid-template-columns: 1fr 118px; column-gap: 10px; align-items: center; list-style: none; padding: 5px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+    .skill .name { font-size: 12.5px; font-weight: bold; }
+    .skill small { display: block; font-weight: normal; font-size: 10.5px; color: var(--muted); }
+    .slider { display: block; position: relative; height: 12px; margin: 0 6px; }
+    .slider::before, .slider i { content: ""; position: absolute; left: 0; top: 4px; height: 4px; border-radius: 2px; }
+    .slider::before { right: 0; background: var(--line); }
+    .slider i { width: var(--pos); background: var(--accent); }
+    .slider b { position: absolute; left: var(--pos); top: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+    .level { text-align: center; font-size: 10px; color: var(--muted); }
+    .job { margin-bottom: 18px; }
+    .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; break-after: avoid; }
+    .job h3 { font-size: 15px; }
+    .period { color: var(--accent); font-weight: bold; font-size: 12.5px; }
+    .overview { color: var(--muted); font-style: italic; margin: 2px 0 6px; }
+    .job ul { margin-left: 18px; }
+    .job li { break-inside: avoid; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; break-inside: avoid; }
+    .tags span { background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; font-size: 11px; }
+    .experts { align-items: center; margin-top: 12px; }
+    .experts strong { font-size: 12.5px; }
+    .experts span { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .box { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; break-inside: avoid; }
+    .box strong { display: block; font-size: 13px; }
+    .box span { color: var(--muted); font-size: 12px; }
+    .actions { position: fixed; right: 20px; bottom: 20px; display: flex; gap: 8px; }
+    .actions a, .actions button { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 12px 20px; font: bold 14px Arial, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgb(15 23 42 / 25%); }
+    .actions a { background: var(--dark); }
+
+    @media screen and (max-width: 720px) {
+      .sheet { margin: 0; }
+      header { flex-direction: column; text-align: center; }
+      header ul { justify-content: center; }
+      main { padding: 20px 16px; }
+      .actions { position: static; justify-content: center; padding: 10px; }
+      .themes { columns: 1; }
+      .legend, .grid { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 12mm 10mm; }
+    @media print {
+      body { background: #fff; font-size: 12.5px; }
+      .sheet { max-width: none; margin: 0; box-shadow: none; }
+      header { padding: 18px 22px; }
+      main { padding: 18px 0 0; }
+      .actions { display: none; }
+      h2 { margin: 16px 0 10px; }
+      .highlights { margin-top: 6px; }
+      .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; }
+      .theme { padding: 8px 12px; margin-bottom: 10px; }
+      .theme h3 { margin-bottom: 4px; }
+      .skill { padding: 2px 0; }
+      .skill .name { font-size: 11.5px; line-height: 1.3; }
+      .skill small { font-size: 9.5px; }
+      .level { font-size: 9px; line-height: 1.2; }
+      .job { margin-bottom: 12px; break-inside: avoid; }
+      .box { padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="actions">
+    <a href="{{ "/" | relURL }}">Retour au site</a>
+    <button type="button" onclick="window.print()">Enregistrer en PDF</button>
+  </nav>
+
+  <article class="sheet">
+    <header>
+      <img src="{{ $d.photo | relURL }}" alt="Photo de {{ $author.name }}">
+      <div>
+        <p class="kicker">{{ .Title }}</p>
+        <h1>{{ $author.name }}</h1>
+        <p class="role">{{ $d.title }} · {{ $d.experience }}</p>
+        <ul>
+          <li>{{ $d.location }}</li>
+          <li><a href="mailto:{{ $author.contactInfo.email }}">{{ $author.contactInfo.email }}</a></li>
+          <li>{{ trim (replaceRE `(\d{2})` "$1 " $author.contactInfo.phone) " " }}</li>
+          <li><a href="https://www.linkedin.com/in/{{ $author.contactInfo.linkedin }}/">in/{{ $author.contactInfo.linkedin }}</a></li>
+          <li><a href="https://github.com/{{ $author.contactInfo.github }}">github.com/{{ $author.contactInfo.github }}</a></li>
+          <li>{{ $d.availability }}</li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Profil</h2>
+        <p>{{ $d.profile }}</p>
+        <ul class="highlights">
+          {{- range $d.highlights }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+        {{/* Généré à partir des compétences de niveau 5 */}}
+        <div class="tags experts">
+          <strong>{{ (index $d.levels 4).name }} :</strong>
+          {{- range $d.themes }}{{ range where .skills "level" 5 }}<span>{{ .name }}</span>{{ end }}{{ end }}
+        </div>
+      </section>
+
+      <section>
+        <h2>Compétences</h2>
+        <div class="legend">
+          {{- range $i, $l := $d.levels }}
+          <div><strong>{{ add $i 1 }}. {{ $l.name }}</strong>{{ $l.description }}</div>
+          {{- end }}
+        </div>
+        <div class="themes">
+          {{- range $d.themes }}
+          <div class="theme">
+            <h3>{{ .name }}</h3>
+            <ul>
+              {{- range sort .skills "level" "desc" }}
+              {{- $label := (index $d.levels (sub .level 1)).name }}
+              {{- $pos := printf "--pos: %d%%" (mul (sub .level 1) 25) }}
+              <li class="skill">
+                <span class="name">{{ .name }}{{ with .note }}<small>{{ . }}</small>{{ end }}</span>
+                <span role="img" aria-label="Niveau {{ .level }} sur 5 : {{ $label }}">
+                  <span class="slider" style="{{ $pos | safeCSS }}"><i></i><b></b></span>
+                  <span class="level" style="display:block">{{ $label }}</span>
+                </span>
+              </li>
+              {{- end }}
+            </ul>
+          </div>
+          {{- end }}
+        </div>
+      </section>
+
+      <section>
+        <h2>Expériences</h2>
+        {{- range $data.sections.experiences.experiences }}
+        {{- $company := .company }}
+        {{- range .positions }}
+        <div class="job">
+          <div class="job-head">
+            <h3>{{ $company.name }} — {{ .designation }}</h3>
+            <span class="period">{{ .start }} - {{ .end | default "aujourd'hui" }}</span>
+          </div>
+          <p class="overview">{{ $company.location }} · {{ $company.overview }}</p>
+          <ul>
+            {{- range .responsibilities }}
+            <li>{{ . | markdownify }}</li>
+            {{- end }}
+          </ul>
+          {{- with index $d.environments $company.name }}
+          <div class="tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>
+          {{- end }}
+        </div>
+        {{- end }}
+        {{- end }}
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <div class="grid">
+          {{- range $d.certifications }}
+          <div class="box"><strong>{{ .name }}</strong><span>{{ .issuer }} · {{ .year }}{{ if .expired }} · expirée{{ end }}</span></div>
+          {{- end }}
+        </div>
+      </section>
+
+      <section>
+        <h2>Formation & langues</h2>
+        <div class="grid">
+          {{- range $d.education }}
+          <div class="box"><strong>{{ .name }}</strong><span>{{ .school }} · {{ .period }}</span></div>
+          {{- end }}
+          {{- range $d.languages }}
+          <div class="box"><strong>{{ .name }}</strong><span>{{ .level }}</span></div>
+          {{- end }}
+        </div>
+      </section>
+    </main>
+  </article>
+</body>
+</html>

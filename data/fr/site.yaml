@@ -10,6 +10,10 @@ description: Romain Capelle, consultant freelance Cloud DevOps à Nantes — GCP
 # Liste des menus personnalisés en haut à droite (après les sections / blog / notes, avec séparateur).
 # Voir aussi params.footer.navigation.customMenus pour le pied de page.
 customMenus:
+  - name: Dossier de compétences
+    url: /dossier-competences/
+    hideFromNavbar: false
+    showOnFooter: false
   - name: CV
     url: /files/cv.html
     hideFromNavbar: false
