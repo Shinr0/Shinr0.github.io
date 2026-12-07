@@ -1,0 +1,179 @@
+# Dossier de compétences (page /dossier-competences/)
+# - level : 1 à 5, voir "levels" ci-dessous
+# - note  : contexte d'utilisation, affiché sous la compétence (facultatif)
+# Les expériences sont reprises de sections/experiences.yaml.
+
+title: Consultant Cloud DevOps / Platform Engineer
+experience: 7 ans d'expérience
+location: Nantes / Remote
+availability: Disponible à partir de janvier 2027
+photo: /files/photo.jpg
+
+profile: >-
+  7 ans d'expérience en automatisation, Infrastructure as Code, CI/CD et Cloud, sur GCP comme
+  on-premise. J'accompagne les entreprises dans la modernisation de leur SI et l'adoption des
+  pratiques DevOps et Platform Engineering : conception, déploiement, exploitation et montée en
+  compétences des équipes.
+
+highlights:
+  - Infrastructure as Code et Cloud GCP (certifié Professional Cloud Architect)
+  - Kubernetes et conteneurs
+  - CI/CD, automatisation et développement Python
+  - Intégration d'agents IA dans une plateforme interne
+
+levels:
+  - name: Notions
+    description: découverte, veille ou conception en laboratoire
+  - name: Pratique
+    description: utilisé sur des cas ciblés, avec appui de la documentation
+  - name: Confirmé
+    description: autonome en contexte professionnel
+  - name: Avancé
+    description: conçoit, industrialise et dépanne
+  - name: Expert
+    description: référent sur le sujet, forme les autres
+
+themes:
+  - name: GCP — calcul, stockage & données
+    skills:
+      - { name: Compute Engine, level: 5, note: "Instances et golden images" }
+      - { name: Cloud Functions, level: 5, note: "Stack IaaS" }
+      - { name: Cloud Run, level: 3 }
+      - { name: Google Kubernetes Engine (GKE), level: 3, note: "Hébergement d'AWX" }
+      - { name: Cloud Storage, level: 3 }
+      - { name: Cloud SQL, level: 3 }
+      - { name: Firestore, level: 4 }
+      - { name: Filestore, level: 4 }
+      - { name: Google Cloud NetApp Volumes, level: 4 }
+      - { name: Artifact Registry, level: 4 }
+      - { name: BigQuery, level: 4, note: "Données d'observabilité" }
+      - { name: Vertex AI, level: 3, note: "Agents IA" }
+
+  - name: GCP — réseau, identité, intégration & observabilité
+    skills:
+      - { name: IAM & comptes de service, level: 5 }
+      - { name: Pub/Sub, level: 5, note: "Stack IaaS événementielle" }
+      - { name: GCP Workflows, level: 4, note: "Chaînes d'automatisation" }
+      - { name: Landing zone, level: 4, note: "Contribution" }
+      - { name: Réseau VPC, level: 3 }
+      - { name: Cloud DNS, level: 4 }
+      - { name: Load Balancing, level: 4 }
+      - { name: Eventarc, level: 4 }
+      - { name: Cloud Scheduler, level: 4 }
+      - { name: Cloud Monitoring, level: 4 }
+      - { name: Cloud Logging, level: 4 }
+
+  - name: Infrastructure as Code & configuration
+    skills:
+      - { name: Terraform, level: 5, note: "Modules créés from scratch" }
+      - { name: Ansible, level: 5, note: "Playbooks et rôles, Linux et Windows" }
+      - { name: AWX, level: 5, note: "Déploiement et exploitation" }
+      - { name: Packer, level: 5, note: "Golden images Linux et Windows" }
+      - { name: Cloud-init, level: 4 }
+      - { name: Crossplane, level: 2 }
+      - { name: Config Connector, level: 1, note: "Labo Bivouac, conception" }
+      - { name: kro, level: 1, note: "Labo Bivouac, conception" }
+
+  - name: Conteneurs, Kubernetes & GitOps
+    skills:
+      - { name: Administration Kubernetes, level: 3 }
+      - { name: Déploiement d'applications sur Kubernetes, level: 4 }
+      - { name: Docker / conteneurisation, level: 4 }
+      - { name: Kubernetes on-premise, level: 3, note: "France Travail (SOLR)" }
+      - { name: Helm, level: 1, note: "En labo" }
+      - { name: Argo CD, level: 2 }
+      - { name: GitOps, level: 4, note: "Terraform appliqué au merge via GitHub Actions" }
+      - { name: Kyverno, level: 1, note: "Labo Bivouac, conception" }
+
+  - name: CI/CD & gestion du code
+    skills:
+      - { name: Git / GitHub, level: 4 }
+      - { name: GitHub Actions, level: 5 }
+      - { name: Jenkins, level: 4, note: "SNCF, France Travail, U TECH" }
+      - { name: Cloud Build, level: 4 }
+      - { name: XL Release / XL Deploy, level: 3, note: "France Travail" }
+      - { name: Renovate, level: 4 }
+      - { name: release-please, level: 4 }
+      - { name: Concourse, level: 2, note: "France Travail" }
+
+  - name: Développement & scripting
+    skills:
+      - { name: Python, level: 4, note: "Outillage de plateforme" }
+      - { name: Shell / Bash, level: 4 }
+      - { name: PowerShell, level: 3 }
+      - { name: Go, level: 2 }
+      - { name: Tests unitaires (pytest), level: 4 }
+      - { name: Tox, level: 3 }
+      - { name: Makefile, level: 3 }
+      - { name: SQL, level: 2 }
+
+  - name: Systèmes, middleware & bases de données
+    skills:
+      - { name: Linux (RHEL), level: 4 }
+      - { name: Windows Server, level: 3 }
+      - { name: Virtualisation & cloud privé, level: 3 }
+      - { name: Oracle Database, level: 2, note: "Administration" }
+      - { name: WebLogic, level: 2, note: "MCO" }
+      - { name: Apache SOLR, level: 2 }
+      - { name: AWS, level: 2, note: "SNCF" }
+      - { name: Microsoft Azure, level: 2, note: "SNCF" }
+
+  - name: Intelligence artificielle
+    skills:
+      - { name: Claude Code & développement assisté par IA, level: 4, note: "Garde-fous, skills, maîtrise des coûts" }
+      - { name: Intégration d'agents IA, level: 3, note: "Plateforme IaaS" }
+      - { name: Langflow, level: 3 }
+      - { name: Obot, level: 3 }
+      - { name: Model Context Protocol (MCP), level: 3 }
+      - { name: API de modèles de langage, level: 3 }
+
+  - name: Exploitation, observabilité & ordonnancement
+    skills:
+      - { name: Maintien en condition opérationnelle, level: 4, note: "Du développement à la production" }
+      - { name: Intégration applicative, level: 4 }
+      - { name: Mise en production & astreintes, level: 4 }
+      - { name: Grafana, level: 4 }
+      - { name: Prometheus, level: 2 }
+      - { name: $Universe, level: 3, note: "SNCF" }
+      - { name: VTOM, level: 3, note: "SNCF" }
+      - { name: Automator, level: 3, note: "SNCF" }
+
+  - name: Sécurité & FinOps
+    skills:
+      - { name: Principe du moindre privilège (IAM), level: 3 }
+      - { name: Workload Identity Federation (OIDC), level: 4 }
+      - { name: Gestion des secrets (Secret Manager), level: 3 }
+      - { name: HashiCorp Vault, level: 3 }
+      - { name: Chaîne d'approvisionnement (versions épinglées), level: 3 }
+      - { name: FinOps & budgets Cloud, level: 4 }
+
+  - name: Méthodes & transmission
+    skills:
+      - { name: Platform Engineering, level: 4 }
+      - { name: Agile, level: 4, note: "Animation d'ateliers" }
+      - { name: Formation & accompagnement, level: 4, note: "Utilisateurs et développeurs" }
+      - { name: Pilotage d'EPIC de bout en bout, level: 3 }
+      - { name: Documentation d'architecture (ADR), level: 3 }
+      - { name: Jira, level: 3 }
+      - { name: Confluence, level: 3 }
+
+# Environnement technique par mission (clé = company.name dans experiences.yaml)
+environments:
+  U TECH: [GCP, Terraform, Ansible, AWX, GKE, Packer, Cloud-init, GitHub Actions, Jenkins, GCP Workflows, Cloud Functions, Pub/Sub, Cloud Run, Python, pytest, Tox, Grafana, BigQuery, Vertex AI, Langflow, Obot, Cloud SQL, Cloud Build, Vault, Go, Prometheus, MCP, Firestore, Filestore, Google Cloud NetApp Volumes, Artifact Registry, Eventarc, Cloud Scheduler, Cloud DNS, Load Balancing, Cloud Monitoring, Cloud Logging, Workload Identity Federation]
+  DSI France Travail: [Kubernetes, SOLR, WebLogic, Oracle, XL Release / XL Deploy, Jenkins, Concourse, Cloud privé]
+  SNCF Voyages et RFF: [Ansible, Jenkins, AWS, Azure, Linux, Windows, Oracle, Python, Shell, $Universe, VTOM, Automator]
+
+certifications:
+  - { name: Professional Cloud Architect, issuer: Google Cloud, year: 2026 }
+  - { name: Associate Cloud Engineer, issuer: Google Cloud, year: 2024 }
+  - { name: AI Agents Fundamentals, issuer: Hugging Face, year: 2025 }
+  - { name: Introduction to Platform Engineering, issuer: platformengineering.org, year: 2025 }
+  - { name: Certified Kubernetes Administrator (CKA), issuer: CNCF, year: 2022, expired: true }
+  - { name: Terraform Associate, issuer: HashiCorp, year: 2023, expired: true }
+
+education:
+  - { name: Master Administrateur systèmes et réseaux, school: EPSI Bordeaux, period: 2016 - 2018 }
+
+languages:
+  - { name: Français, level: Langue maternelle }
+  - { name: Anglais, level: Technique }

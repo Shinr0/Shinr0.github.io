@@ -8,7 +8,7 @@ section:
   template: sections/about.html
 
 # your designation
-designation: Consultant Cloud DevOps | 7 ans d'expériences
+designation: Consultant Cloud DevOps | 7 ans d'expérience
 # your company information
 
 # your resume. this file path should be relative to you "static" directory
@@ -48,17 +48,14 @@ socialLinks:
 resourceLinks:
 - title: "Mon CV PDF"
   url: "files/cv.html"
+- title: "Dossier de compétences"
+  url: "dossier-competences/"
 
 # Show your badges
 # You can show your verifiable certificates from https://www.credly.com.
 # You can also show a circular bar indicating the level of expertise on a certain skill
 
 badges:
-- type: certification
-  name: Certified Kubernetes Administrator
-  url: "https://www.credly.com/badges/0714bf5e-9562-4e3e-8050-99a5fd1a1d57/public_url"
-  badge: "https://images.credly.com/size/340x340/images/8b8ed108-e77d-4396-ac59-2504583b9d54/cka_from_cncfsite__281_29.png"
-
 - type: certification
   name: Associate Cloud Engineer
   url: "https://www.credly.com/badges/b5c5d612-5b7c-41bf-be96-99a137a03f33/public_url"
@@ -68,8 +65,3 @@ badges:
   name: Professional Cloud Architect
   url: "https://www.credly.com/badges/5e790c42-a11c-414a-9411-9b5a572fbcad/public_url"
   badge: "https://images.credly.com/size/340x340/images/71c579e0-51fd-4247-b493-d2fa8167157a/image.png"
-
-- type: certification
-  name: Terraform Associate
-  url: "https://www.credly.com/users/romain-capelle"
-  badge: "https://images.credly.com/size/340x340/images/cd038261-9d1c-4792-bc62-3a3b5bda175c/blob"

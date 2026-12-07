@@ -27,7 +27,7 @@ services:
 
 - name: Kubernetes & conteneurisation
   logo: /images/sections/skills/kubernetes.png
-  pitch: "Je conteneurise vos applications et les déploie sur Kubernetes selon les bonnes pratiques : haute disponibilité, mises à jour sans coupure, montée en charge automatique. J'en assure aussi l'exploitation au quotidien — supervision, sauvegardes, montées de version du cluster — pour que vos équipes restent concentrées sur leur produit. *Certifié CKA (Certified Kubernetes Administrator).*"
+  pitch: "Je conteneurise vos applications et les déploie sur Kubernetes selon les bonnes pratiques : haute disponibilité, mises à jour sans coupure, montée en charge automatique. J'en assure aussi l'exploitation au quotidien — supervision, sauvegardes, montées de version du cluster — pour que vos équipes restent concentrées sur leur produit. *CKA (Certified Kubernetes Administrator) obtenue en 2022.*"
   technologies: [Kubernetes, GKE, Docker, Argo CD]
 
 - name: CI/CD & automatisation
